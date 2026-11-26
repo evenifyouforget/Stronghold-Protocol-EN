@@ -22,13 +22,15 @@ Release 0.3.4-3 is on `main` (#191). **Release 0.3.4-4** (`mini/0.3.4-4`, milest
 **Feature freeze** (`untracked/eos-notes.md`): only syncs, bug fixes and minor PRs, plus the final SPA-CC balance update, the DYYBot line, and the Challenges exception (Fish, 2026-11-26).
 No more sganggs syncs; Yuri → main only. Scope is the GitHub milestone, re-cut each loop (STANDARD_LOOP step 2). What has merged into the mini: `git log origin/mini/0.3.4-4`.
 
+**Fish's playtest of the mini (2026-11-27): issue #220**, items A to E (lobby and in-match challenges button, completion pop-up with a mock editor, texts, first panel). One decision waits on Fish there (Alliance stacks: peak or at the end). Build these before the mini → main PR.
+
 **Open PRs (into `mini/0.3.4-4`)**
 
 - **#215** Challenges: the custom-operator condition counts any point of the match. Rebased onto the mini and pushed without a force-push (a merge commit whose tree is the rebased change; the old squash merges had lost the parents). Mergeable; waits on CI and review. #216 (popup Risk-tag win rate) and #217 (challenge points 100 to 400) are merged.
 
 **Waiting on Fish**
 
-1. **Test the mini** in a local server (Fish asked 2026-11-26): lobby plate, challenge panel, toast, settlement line, the AI profiles popup. Then the mini → main PR (changelog, `Closes` lines, known issues incl. "Corrosion on bosses" until `main` gets Yuri's fix).
+1. **#220's decision** (Alliance stacks: peak or at the end), then the mini → main PR (changelog, `Closes` lines, known issues incl. "Corrosion on bosses" until `main` gets Yuri's fix).
 2. **The `v0.3.4-3` tag** (R2 below). `SP_RECORDS=on` is handled (a friend runs it). Replay divergence between versions is issue #218, with Fish's band-aid (save more state per round); shark may already have flagged it.
 3. **Closing**: #125 (nothing left to build; FISH closes), #204 (fixed by #205; closes with the mini → main PR). #128 stays open: no PR gives bots custom operators yet; it is §11 I1 (commented 2026-11-27).
 4. **The next bot direction:** decided (Fish, 2026-11-27): whatever rlbot (#197) needs, so §11 comes first and the other bot boxes wait.
