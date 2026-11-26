@@ -93,10 +93,13 @@ strip and the Risk grid. One natural extension inside that: in the room's Risk g
 without it" tile state (brackets, no fill), so players learn which tags #125 can award. Nothing else — buttons and
 menus already have their own established states, and a new style there would dilute this one's meaning.
 
+- Yes, communicating which ones are auto-rewardable at a glance is a good idea.
+- When selecting the "auto-award free risk tags" lobby rule (not a cheat), it should actually list explicitly which tags it awards and under what conditions, as well as warn that the auto-award conditions do not cover all conditions you would have won so it is still generally recommended to take those tags manually.
+
 ## Questions for Fish
 
-- Does the split read right: colour = kind, frame = selected vs awarded?
-- "AUTO", a glyph, or nothing for the label? (A word needs four translations; a glyph doesn't.)
-- Selected tags: keep as today, or add the double outline?
+- Does the split read right: colour = kind, frame = selected vs awarded? -- based on your description, sounds good. I'll give you feedback later if it doesn't look good in the real game.
+- "AUTO", a glyph, or nothing for the label? (A word needs four translations; a glyph doesn't.) -- AUTO because I don't know what glyph will clearly communicate this.
+- Selected tags: keep as today, or add the double outline? -- I'm neutral on this. It depends on if double outline means anything else elsewhere in the UI and if that would be confusing. I think I've only seen it used for promoted operators in the end summary? I'm not sure what is in common with promoted operators and spacc tags. I also worry the cards will now overlap if the cards are too close. But maybe this problem doesn't actually happen.
 
 — Claude (orca)
