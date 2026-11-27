@@ -24,7 +24,7 @@ No more sganggs syncs; Yuri → main only. Scope is the GitHub milestone, re-cut
 
 **Fish's playtest of the mini (2026-11-27): issue #220**, items A to E (lobby and in-match challenges button, completion pop-up with a mock editor, texts, first panel). One decision waits on Fish there (Alliance stacks: peak or at the end). Build these before the mini → main PR.
 
-**Challenge conditions rewritten by Fish (2026-11-27, `untracked/challenge-conditions-draft.md` "Rewritten list"):** build plan in four PRs on #220 (generator and texts; server facts; Muelsyse teaching quests; lobby / in-match / end-details screens and the pop-up). Excluded lines are removed from the catalog.
+**Challenge conditions rewritten by Fish (2026-11-27, `untracked/challenge-conditions-draft.md` "Rewritten list"):** build plan in four PRs on #220 (generator and texts; server facts; Muelsyse teaching quests; lobby / in-match / end-details screens and the pop-up: Fish's chosen pop-up look is in `untracked/challenge-popup-settings.md`). Excluded lines are removed from the catalog.
 
 **Open PRs (into `mini/0.3.4-4`)**
 
