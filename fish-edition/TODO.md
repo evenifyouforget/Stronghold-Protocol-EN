@@ -24,6 +24,8 @@ No more sganggs syncs; Yuri → main only. Scope is the GitHub milestone, re-cut
 
 **Fish's playtest of the mini (2026-11-27): issue #220**, items A to E (lobby and in-match challenges button, completion pop-up with a mock editor, texts, first panel). One decision waits on Fish there (Alliance stacks: peak or at the end). Build these before the mini → main PR.
 
+**Challenge conditions rewritten by Fish (2026-11-27, `untracked/challenge-conditions-draft.md` "Rewritten list"):** build plan in four PRs on #220 (generator and texts; server facts; Muelsyse teaching quests; lobby / in-match / end-details screens and the pop-up). Excluded lines are removed from the catalog.
+
 **Open PRs (into `mini/0.3.4-4`)**
 
 - **#215** Challenges: the custom-operator condition counts any point of the match. Rebased onto the mini and pushed without a force-push (a merge commit whose tree is the rebased change; the old squash merges had lost the parents). Mergeable; waits on CI and review. #216 (popup Risk-tag win rate) and #217 (challenge points 100 to 400) are merged.
