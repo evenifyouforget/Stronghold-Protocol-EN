@@ -7,7 +7,7 @@ The third mini release on 0.3.4, released as **0.3.4-4**. It brings:
 - the server removes silent players while it is closed for maintenance;
 - Yuri's changes of 2026-11-16 to 11-27 (two syncs), and rlbot / bench tooling.
 
-Base: `main`. Branch `mini/0.3.4-4` (25 squash-merged PRs, listed in `git log --first-parent main..mini/0.3.4-4`). It is squash-merged, and the squash commit's message is this description's changelog, so the changes stay readable in `main`'s history.
+Base: `main`. Branch `mini/0.3.4-4` (26 squash-merged PRs, the last being #228: the version bump to 0.3.4-4 and the folded Fish Edition changelog; listed in `git log --first-parent main..mini/0.3.4-4`). It is squash-merged, and the squash commit's message is this description's changelog, so the changes stay readable in `main`'s history.
 
 ## Changelog
 
