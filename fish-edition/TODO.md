@@ -29,7 +29,7 @@ No more sganggs syncs; Yuri → main only. Scope is the GitHub milestone, re-cut
 **Open PRs (into `mini/0.3.4-4`)**
 
 - **#223** Matchmaking: vanilla or modded lobbies; Grand Alliances open private (issue #222). Quick CI failed on 2 tests that assumed a public Grand Alliance at creation (fixed and pushed 2026-11-28; re-run pending). Needs Fish's review: it is the answer to Yuri's matchmaking concern. Notes: friends joining a Grand Alliance by code now need its password until it is public; no modded-into-vanilla merging; the challenge generator doesn't know the preference.
-- **#219** rlbot I2: per-operator Final Assault damage. Its quick CI failed on 2026-11-26 with no logs left; re-run on 2026-11-28 (result pending), mergeable. #215, #216 and #217 are merged.
+- **#219** rlbot I2: per-operator Final Assault damage. Quick CI failed on the anonymous-records test (the new units carried the operator's `name`, DIY names are player text); fixed 2026-11-28 in c6af3ea33 (name dropped, `defId` kept), CI re-running. #215, #216 and #217 are merged.
 - **#224** Sync Yuri's `dev-0.2` (2026-11-27, `5f36430d3`) into the mini: 10 commits after the last sync (two new CN outfits, cross-region match keeps your settings, push-slide fix). Text files merged cleanly; the two one-line data JSONs merged by key with hash and stats recomputed. Full `npm test` here: the same 15 environment-bound files fail as on the mini. Merges cleanly with #223 either way round.
 
 **Waiting on Fish**
