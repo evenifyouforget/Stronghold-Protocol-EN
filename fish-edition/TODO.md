@@ -16,7 +16,7 @@ Open work only. Read "Now" first; everything below it is detail, ordered by how 
 | Branch rules / session order               | BRANCHES.md / STANDARD_LOOP.md                                                              |
 | Fish's scenarios                           | MISC_USER_QUESTIONS.md                                                                      |
 
-## Now (2026-11-27)
+## Now (2026-11-28)
 
 Release 0.3.4-3 is on `main` (#191). **Release 0.3.4-4** (`mini/0.3.4-4`, milestone due **2026-12-14**) is being built; 0.3.4-5 is due 12-31 (nothing planned).
 **Feature freeze** (`untracked/eos-notes.md`): only syncs, bug fixes and minor PRs, plus the final SPA-CC balance update, the DYYBot line, and the Challenges exception (Fish, 2026-11-26).
@@ -28,9 +28,12 @@ No more sganggs syncs; Yuri → main only. Scope is the GitHub milestone, re-cut
 
 **Open PRs (into `mini/0.3.4-4`)**
 
-- **#215** Challenges: the custom-operator condition counts any point of the match. Rebased onto the mini and pushed without a force-push (a merge commit whose tree is the rebased change; the old squash merges had lost the parents). Mergeable; waits on CI and review. #216 (popup Risk-tag win rate) and #217 (challenge points 100 to 400) are merged.
+- **#223** Matchmaking: vanilla or modded lobbies; Grand Alliances open private (issue #222). Quick CI failed on 2 tests that assumed a public Grand Alliance at creation (fixed and pushed 2026-11-28; re-run pending). Needs Fish's review: it is the answer to Yuri's matchmaking concern. Notes: friends joining a Grand Alliance by code now need its password until it is public; no modded-into-vanilla merging; the challenge generator doesn't know the preference.
+- **#219** rlbot I2: per-operator Final Assault damage. Its quick CI failed on 2026-11-26 with no logs left; re-run on 2026-11-28 (result pending), mergeable. #215, #216 and #217 are merged.
+- **`wip/sync-yuri-2026-11-28`** (local, worktree `sp-sync4`, not pushed): Yuri's `dev-0.2` at `5f36430d3` (2026-11-27, 10 commits after the last sync's `ad9ca5f76`: cross-region match keeps settings, new CN outfits gap check, push-slide fix) merged into the mini; full `npm test` running. It touches `server/lobby.js` and `shared/protocol.js`, so it overlaps #223 (both are text-merge clean on the mini).
 
 **Waiting on Fish**
+0. **Mini timing (asked 2026-11-28):** Fish wants the mini closed to new features after #223 so it can go mini → main → Yuri within days. The conditions rewrite (PRs 1 to 4; PR 1's `catalog.js` is a local WIP commit `ecd27b02a` in `sp-cond1`) is aimed at the same mini. Decide: land them in the mini first (delays the hand-over), or carry them to Yuri's repo after it.
 
 1. **#220's decision** (Alliance stacks: peak or at the end), then the mini → main PR (changelog, `Closes` lines, known issues incl. "Corrosion on bosses" until `main` gets Yuri's fix).
 2. **The `v0.3.4-3` tag** (R2 below). `SP_RECORDS=on` is handled (a friend runs it). Replay divergence between versions is issue #218, with Fish's band-aid (save more state per round); shark may already have flagged it.
