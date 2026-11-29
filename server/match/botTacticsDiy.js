@@ -35,7 +35,7 @@ const DIY_OPTIONS = ['none', ...Object.keys(DIY_CHOICES)];
  */
 export const DIY_PICKS = defineTactic({
   id: 'diy-picks',
-  describe: 'fills the custom operator (自选) slots at match setup: two picks per tier 5 and 6',
+  describe: 'fills the custom operator slots at match setup: two picks per tier 5 and 6',
   params: {
     t5a: { type: 'choice', choices: DIY_OPTIONS, default: 'chen' },
     t5b: { type: 'choice', choices: DIY_OPTIONS, default: 'shu' },
@@ -84,7 +84,7 @@ export const DIY_PICKS = defineTactic({
  */
 export const FIELD_PICKS = defineTactic({
   id: 'field-picks',
-  describe: 'after the rehearsed layout, swaps owned custom (自选) pieces onto the board in place of the weakest operators',
+  describe: 'after the rehearsed layout, swaps owned custom pieces onto the board in place of the weakest operators',
   params: { fromRound: int(1, 14, 6), max: int(1, 4, 2) },
   at: {
     finishLayout(ctx) {
