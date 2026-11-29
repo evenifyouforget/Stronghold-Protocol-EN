@@ -3,9 +3,9 @@
 // by `botbench --records`, GitHub #207). Prints the current best against each measurable goal line of #197.
 //
 // Not every goal is measured yet (see UNMEASURED below) -- those are printed with the reason, never silently
-// skipped. Definitions (does Funds include level-ups? peak or final Stacks? which action counts as a Transmitter
-// use?) are being confirmed against orca's `fish-edition/untracked/rlbot-2026-11/` scripts (#197 comment,
-// 2026-11-27); numbers here may not match the baseline column exactly until that's settled.
+// skipped. Funds is settled (the issue body's own definition: buy + non-free refresh + levelUp, same as evobot's
+// baseline column). Stacks (peak vs. final) and Transmitter-use's exact action signature are still unconfirmed
+// against orca's `fish-edition/untracked/rlbot-2026-11/` scripts (#197 comment, 2026-11-27).
 //
 //   node tools/rlbot-goals.mjs DIR_OR_FILE...   # one or more folders of .json.gz records, or files directly
 
@@ -45,9 +45,11 @@ export function* factsOf(rec) {
   const players = rec.seats.length;
   const victory = !!rec.result?.victory;
   const transmitterUses = rec.actions.filter((a) => a.a === 'equip' && TRANSMITTER_IDS.has(a.item)).length;
+  // Funds (#197 issue body, orca): sum of purchases + non-free refreshes + level-ups (evobot's own baseline column
+  // counts level-ups too). refresh/levelUp carry `price` only once records.js records it (rlbot #197 fix).
   const fundsByRound = new Map();
   for (const a of rec.actions) {
-    if (a.a !== 'buy') continue;
+    if (a.a !== 'buy' && a.a !== 'refresh' && a.a !== 'levelUp') continue;
     fundsByRound.set(`${a.s}:${a.r}`, (fundsByRound.get(`${a.s}:${a.r}`) || 0) + (Number(a.price) || 0));
   }
   for (const seat of rec.seats) {
@@ -79,8 +81,8 @@ const HIGHSCORE_GOALS = [
   { label: '999 Stacks of a single Alliance', requireWin: false, measure: (f) => Math.max(0, ...Object.values(ALLIANCES).map((id) => f.bondOf(id).layers)), target: 999 },
   { label: 'Win Ultimate+18 (any tags)', requireWin: true, measure: (f) => f.risk, target: 18, gate: (f) => !f.cheats },
   { label: 'Win the H15 tag set', requireWin: true, target: '3 of 3', unmeasured: 'needs the record\'s lobbyRules matched against the H15 string (grinder-definition.md) -- not yet wired' },
-  { label: 'Spend 60 Funds in a single round', requireWin: false, measure: (f) => f.fundsRoundMax, target: 60, note: 'buy prices only -- refreshes and level-ups not priced in yet, pending orca\'s definition (#197 comment)' },
-  { label: 'Spend 400 Funds in a single game', requireWin: false, measure: (f) => f.fundsGame, target: 400, note: 'purchases + refreshes (ps.stats.gold) -- level-ups NOT included, pending orca\'s definition' },
+  { label: 'Spend 60 Funds in a single round', requireWin: false, measure: (f) => f.fundsRoundMax, target: 60 },
+  { label: 'Spend 400 Funds in a single game', requireWin: false, measure: (f) => f.fundsGame, target: 400 },
   { label: '4-clone win, no one eliminated, no LP lost', requireWin: true, target: '0 of N', unmeasured: 'needs all 4 seats\' own rows together (roundsPassed/lpLost per seat) -- not yet wired for multi-seat' },
   { label: 'Use Transmitter 10 times in a game', requireWin: false, measure: (f) => f.transmitterUses, target: 10 },
 ];
@@ -108,8 +110,10 @@ function main() {
   for (const f of files) {
     try { const rec = readRecord(f); for (const row of factsOf(rec)) facts.push(row); } catch (e) { errors++; console.error(`skip ${f}: ${e.message}`); }
   }
+  // Fish on #197 (2026-11-27): seeded games count for research/highscore purposes, not for winrate/elov3.
   const ult = facts.filter((f) => f.ultimate && !f.cheats && !f.seeded);
-  console.log(`${files.length} record(s) read (${errors} failed), ${ult.length} Ultimate non-cheat non-seeded player-rows\n`);
+  const ultAny = facts.filter((f) => f.ultimate && !f.cheats);
+  console.log(`${files.length} record(s) read (${errors} failed), ${ult.length} Ultimate non-cheat non-seeded player-rows (${ultAny.length} incl. seeded)\n`);
 
   console.log('## Winrate');
   for (const g of WINRATE_GOALS) {
@@ -123,7 +127,7 @@ function main() {
   console.log('\n## Highscores');
   for (const g of HIGHSCORE_GOALS) {
     if (g.unmeasured) { console.log(`- ${g.label}: NOT MEASURED — ${g.unmeasured}`); continue; }
-    const pool = ult.filter((f) => (!g.requireWin || f.victory) && (!g.gate || g.gate(f)));
+    const pool = ultAny.filter((f) => (!g.requireWin || f.victory) && (!g.gate || g.gate(f)));
     let best = -Infinity;
     for (const f of pool) { const v = g.measure(f); if (Number.isFinite(v) && v > best) best = v; }
     const note = g.note ? ` (${g.note})` : '';
@@ -132,7 +136,7 @@ function main() {
 
   console.log('\n## Playstyles (at least N Stacks in a won game)');
   for (const g of PLAYSTYLE_GOALS) {
-    const pool = ult.filter((f) => f.victory);
+    const pool = ultAny.filter((f) => f.victory);
     let best = -Infinity;
     for (const f of pool) { const v = g.measure(f); if (Number.isFinite(v) && v > best) best = v; }
     const met = Number.isFinite(best) && best >= g.target;
