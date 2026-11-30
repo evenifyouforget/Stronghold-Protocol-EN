@@ -11,7 +11,7 @@
 //
 // Resumable (fish-edition/ incremental-experiments rule): with --out DIR each entry's result is written to DIR/<list>-<set>.json as soon as it
 // is done, and a rerun with the same --bot/--seeds/--seed skips what is there. A PID lock (DIR/elov3.pid) keeps two runs apart.
-// Cost: a solo match is about 20 CPU s, a co-op one about 55 (TODO.md "SPA-CC grinder"): 18 entries at 200 seeds is ~72 CPU h, so use shark for
+// Cost: a solo match is about 20 CPU s, a co-op one about 55 (TODO.md "SPA-CC grinder"): 18 entries at 200 seeds is about 37.5 CPU h (10 solo + 27.5 co-op; about 5 h wall on 8 cores, 1.6 h on shark's 24 threads), so use shark for
 // more than a few seeds, and --only for a quick look.
 import fs from 'node:fs';
 import os from 'node:os';
