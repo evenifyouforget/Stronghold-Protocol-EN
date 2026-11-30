@@ -61,6 +61,10 @@ Fish's idea: a game as a vector of numbers (48 features from rounds 1 to 9: leve
 - Caveats: human seats are few and self-selected (strong players; games with fewer than 5 rounds, 61 of 179 solo seats, are dropped as quits); human rooms may have used lobby rules, which this table ignores; the evobot seeds are the held-out ones, so only chase and human fit the direction; every number is a first look, not a result.
 - So the hypothesis to test next is **tempo**: a tactic that levels earlier (evobot's `level-curve` is the knob), measured against evobot on the same seeds.
 
+### Repeat on 400 fresh seeds (**fishing variant**): the 302 did not repeat
+
+Same profile, seeds 417831 to 418230: **131 wins of 400 (32.8%; evobot 38%)**, Yan peak median 5, 90th 39, **max 272, none at 300**, 13 games at 100 or more, 1 at 200. So 302 is a tail of about 1 game in 500, not what the push usually gives. Why the tail exists: the Yan Stacks come from two prep-end engines, **Dusk** (+2 per operator obtained that prep, tier 5) and **Xiaoman** (+1 per operator, tier 2). Games that bought Dusk (36 of 400) have a median peak of 57; with both (23 of 400) 82, and 9 of those 23 were wins; games with neither (about 85%) peak at 5. The push raises how often the bot finds them (evobot: 1 in 100), not how well it uses them. The 302 game bought 8 operators in round 11. Next hypotheses: operators bought per prep after the engines are owned, and when level 5 is reached (tier 5 needs it); both are tempo, which matches the human vectors below.
+
 ## Recommendation, in order
 
 1. **Classical first: goal-conditioned comps and model-based economy as new tactics** (`11` §3.2 and 3.3; `plan-bond`, `plan-engines`, `plan-items` of `08`). Tuned by racing. No ML, no new infrastructure, and it serves most of the goals (all Playstyles, Yan 9, 999 Stacks, both Funds goals, Transmitter). Single tactics move the win rate within noise (`small-effects-add-up`), so this is many small tactics with the racing as the judge, not one big one.
