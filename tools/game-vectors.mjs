@@ -4,7 +4,7 @@
 // SP_RECORDS), so bot games and human games sit in one table. Dependency free, deterministic, never writes records.
 //
 //   node tools/game-vectors.mjs extract OUT.jsonl LABEL=DIR_OR_FILE...   # one row per seat per game
-//   node tools/game-vectors.mjs analyse [--window K] [--top N] LABEL=OUT.jsonl...
+//   node tools/game-vectors.mjs analyse [--top N] [--where players=1,difficulty=ABYSS,y_rounds>=3] LABEL=OUT.jsonl...  (compare like with like)
 //
 // Columns: meta (label, seed, human, players, difficulty), `y_*` = outcome or late facts (never used as features),
 // `f_*` = features known by the end of round K (default 9). Only rounds <= K feed f_*, so a predicted "win" cannot be
@@ -18,7 +18,17 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { readRecord } from './replay-record.mjs';
-import { collectFiles } from './rlbot-goals.mjs';
+
+/** Every .json.gz under the given folders (human rooms keep theirs in dated subfolders) or files. */
+function collectFiles(args) {
+  const out = [];
+  const walk = (p) => {
+    if (fs.statSync(p).isDirectory()) for (const f of fs.readdirSync(p).sort()) walk(path.join(p, f));
+    else if (p.endsWith('.json.gz')) out.push(p);
+  };
+  for (const a of args) walk(a);
+  return out;
+}
 
 const BONDS = ['yanShip', 'lateranoShip', 'victoriaShip', 'kazimierzShip', 'sargonShip', 'egirShip', 'siracusaShip', 'kjeragShip',
   'investShip', 'visiShip', 'miraShip', 'steadShip', 'swiftShip', 'preciShip', 'raidShip', 'indomShip', 'arcaneShip'];
@@ -34,6 +44,8 @@ export function rowsOf(rec, label, K = 9) {
     const count = (name, r) => mine.filter((a) => a.a === name && a.r === r).length;
     const upto = (name) => mine.filter((a) => a.a === name && a.r >= 1 && a.r <= K).length;
     const rounds = new Map(rec.rounds.map((x) => [x.r, x?.seats?.[sid]]));
+    // a game that ends before round K keeps its last state (not zeros); y_rounds says how far it got
+    for (let r = 2, last = rounds.get(1); r <= K; r++) { if (rounds.get(r)) last = rounds.get(r); else if (last) rounds.set(r, last); }
     // outcomes and late facts (labels)
     row.y_win = rec.result?.victory ? 1 : 0;
     row.y_rounds = seat.roundsPassed;
@@ -131,14 +143,15 @@ function pca(X, k = 2) {
 }
 
 function analyse(args) {
-  let top = 8;
+  let top = 8, where = [];
   const specs = [];
-  for (let i = 0; i < args.length; i++) { if (args[i] === '--top') top = +args[++i]; else if (args[i] === '--window') ++i; else specs.push(args[i]); }
+  for (let i = 0; i < args.length; i++) { if (args[i] === '--top') top = +args[++i]; else if (args[i] === '--window') ++i; else if (args[i] === '--where') where = args[++i].split(',').map((q) => /^(\w+)(>=|<=|=)(.*)$/.exec(q).slice(1)); else specs.push(args[i]); }
   const rows = [];
   for (const s of specs) {
-    const [label, ...rest] = s.split('=');
-    for (const l of fs.readFileSync(rest.join('='), 'utf8').split('\n').filter(Boolean)) rows.push({ ...JSON.parse(l), label });
+    const file = s.includes('=') ? s.slice(s.indexOf('=') + 1) : s; // the label is stored in each row
+    for (const l of fs.readFileSync(file, 'utf8').split('\n').filter(Boolean)) rows.push(JSON.parse(l));
   }
+  if (where.length) for (let i = rows.length - 1; i >= 0; i--) if (!where.every(([k, op, v]) => (op === '=' ? String(rows[i][k]) === v : op === '>=' ? rows[i][k] >= +v : rows[i][k] <= +v))) rows.splice(i, 1);
   if (!rows.length) { console.error('no rows'); process.exit(2); }
   const fcols = Object.keys(rows[0]).filter((k) => k.startsWith('f_'));
   // log1p tames the heavy tails (Stacks, buys), then z-score over every row.
@@ -173,6 +186,10 @@ function analyse(args) {
   if (winners > 5 && winners < rows.length - 5 && te.length > 10) {
     const m = fitLogistic(tr.map((i) => Z[i]), tr.map((i) => rows[i].y_win));
     console.log(`test AUC ${auc(te.map((i) => m.score(Z[i])), te.map((i) => rows[i].y_win)).toFixed(3)} (0.5 = no signal); train AUC ${auc(tr.map((i) => m.score(Z[i])), tr.map((i) => rows[i].y_win)).toFixed(3)}`);
+    for (const L of labels) {
+      const g = te.filter((i) => rows[i].label === L), w = g.filter((i) => rows[i].y_win).length;
+      console.log(`  test AUC within ${L}: ${w > 3 && g.length - w > 3 ? auc(g.map((i) => m.score(Z[i])), g.map((i) => rows[i].y_win)).toFixed(3) : 'n/a'} (${g.length} seats, ${w} wins)`);
+    }
     const co = fcols.map((c, j) => [c.slice(2), m.w[j]]).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, top);
     console.log(`the winning direction: ${co.map(([c, v]) => `${c} ${v >= 0 ? '+' : ''}${v.toFixed(2)}`).join(', ')}`);
     for (const L of labels) console.log(`  cosine(${L} mean, winning direction) = ${cosine(centroid[L], m.w).toFixed(2)}`);
