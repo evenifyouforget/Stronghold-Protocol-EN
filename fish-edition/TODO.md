@@ -44,6 +44,8 @@ No more sganggs syncs; Yuri → main only. Scope is the GitHub milestone, re-cut
 
 **ORCA can do next (no decision needed)**
 
+- **#242 (Fish, 2026-12-01): a Settings toggle for advanced item descriptions** (off by default = the original texts; on = precise texts for advanced players, e.g. whether an item that grants operators is limited by the current Barge level; motivated by cloning Muelsyse, so Simple Communicator and the other operator-granting items first). Milestone Release 0.3.4-6. Display only and a player-text change: a blind read before it is ready (`PLAYER_TEXT.md`), and a candidate for a `yuri/*` PR afterwards. Needs: which items grant operators and how the Barge level limits each (read from the item effects in `data/items.json` and `shared/plugins/rules.js`), a Settings pref, the text source.
+
 - Refresh #121 from the records (§6 step 2); the Weedy W Water Cannon cooldown test (§10); apply labels to 0.3.4-3 items (§10).
 - Player-text fixes (§8), then re-reads; ahead of the mini → main PR.
 - Boss-board placement, step 3 (more rows) (§4).
