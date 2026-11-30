@@ -65,6 +65,13 @@ Fish's idea: a game as a vector of numbers (48 features from rounds 1 to 9: leve
 
 Same profile, seeds 417831 to 418230: **131 wins of 400 (32.8%; evobot 38%)**, Yan peak median 5, 90th 39, **max 272, none at 300**, 13 games at 100 or more, 1 at 200. So 302 is a tail of about 1 game in 500, not what the push usually gives. Why the tail exists: the Yan Stacks come from two prep-end engines, **Dusk** (+2 per operator obtained that prep, tier 5) and **Xiaoman** (+1 per operator, tier 2). Games that bought Dusk (36 of 400) have a median peak of 57; with both (23 of 400) 82, and 9 of those 23 were wins; games with neither (about 85%) peak at 5. The push raises how often the bot finds them (evobot: 1 in 100), not how well it uses them. The 302 game bought 8 operators in round 11. Next hypotheses: operators bought per prep after the engines are owned, and when level 5 is reached (tier 5 needs it); both are tempo, which matches the human vectors below.
 
+### Two questions answered from saved games, no new matches (2026-12-01)
+
+Solo Ultimate games that got past round 5 (script `untracked/ml-2026-12/offered.mjs`; tables from `game-vectors`).
+- **Is Dusk (tier 5) even available? Yes, and the bots hardly buy her.** Offered in the shop in at least one prep: human 59 of 99 games, evobot 365 of 600 (61%), chase-yan 252 of 400. **Bought: human 23 (39% of offers), evobot 15 (4%), chase-yan 70 (28%).** Xiaoman (tier 2): offered in 90 / 495 / 314 games, bought 22 / 16 / 125. So the ceiling is not the shop pool; it is the buying rule. Chase-yan's plan push already lifts Dusk from 4% to 28% of offers, and humans take her in 39%.
+- **Tempo, level 5 by round:** evobot reaches level 5 at round 9 in 569 of 600 games (no variation to learn from; the 31 that never do win 19%). Humans: level 5 by round 6 in 49 of 99 games (**71% wins**), at round 7 to 8 in 14 (64%), at 9 in 9 (56%), never in 27 (37%). The gap is confounded with skill (strong players also level early), but evobot's fixed round 9 sits where the humans' slowest third is, so a level curve that reaches level 5 earlier is the cheapest lever to test.
+- Both are consistent with the 302 game (Xiaoman round 8, Dusk round 10, a burst of buys after).
+
 ## Recommendation, in order
 
 1. **Classical first: goal-conditioned comps and model-based economy as new tactics** (`11` §3.2 and 3.3; `plan-bond`, `plan-engines`, `plan-items` of `08`). Tuned by racing. No ML, no new infrastructure, and it serves most of the goals (all Playstyles, Yan 9, 999 Stacks, both Funds goals, Transmitter). Single tactics move the win rate within noise (`small-effects-add-up`), so this is many small tactics with the racing as the judge, not one big one.
