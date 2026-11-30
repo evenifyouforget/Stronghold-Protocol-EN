@@ -33,7 +33,7 @@ No new games: the peak Stacks of each Alliance per match, from the 300 solo and 
 
 | Alliance | solo: games / median / 90th / max | team: games / median / 90th / max | goal (#197) |
 | --- | --- | --- | --- |
-| Kjerag | 118 / 206 / 279 / 334 | 72 / 166 / 355 / 678 | 999 (any) |
+| Kjerag | 118 / 206 / 279 / 334 | 72 / 166 / 355 / 678 | (a 999 goal for any one Alliance) |
 | Sargon | 48 / 8 / 272 / 361 | 45 / 224 / 399 / 438 | 500 |
 | Yan | 38 / 2 / 12 / 170 | 61 / 18 / 177 / 224 | 300 |
 | Laterano | 4 / 45 / 132 / 132 | 35 / 83 / 164 / 209 | 300 |
