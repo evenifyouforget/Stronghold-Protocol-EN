@@ -27,6 +27,23 @@ Measured costs (2026-11-27): a solo match about 20 CPU s, a co-op match about 55
 - **A decision-point dataset** costs the games once (about 36 ms to replay a round from a record; `11`), then training is minutes. This is the cheap route to a learned component.
 - **A battle surrogate** replaces rehearsals (about 194 ms) with a model call; it speeds the bot and the bench, it does not add skill by itself.
 
+## First measurement (2026-12-01): where evobot's Stacks come from
+
+No new games: the peak Stacks of each Alliance per match, from the 300 solo and 100 team evobot matches of 2026-11-25 (`peaks.mjs` over `rlbot-2026-11/out`; it reproduces the numbers on #197, so the data reads right). Peaks in **won** games:
+
+| Alliance | solo: games / median / 90th / max | team: games / median / 90th / max | goal (#197) |
+| --- | --- | --- | --- |
+| Kjerag | 118 / 206 / 279 / 334 | 72 / 166 / 355 / 678 | 999 (any) |
+| Sargon | 48 / 8 / 272 / 361 | 45 / 224 / 399 / 438 | 500 |
+| Yan | 38 / 2 / 12 / 170 | 61 / 18 / 177 / 224 | 300 |
+| Laterano | 4 / 45 / 132 / 132 | 35 / 83 / 164 / 209 | 300 |
+| Victoria | 27 / 10 / 43 / 118 | 51 / 46 / 262 / 397 | 500 |
+
+What it says:
+- **Evobot commits to one Alliance and the rest stay small.** In a solo win the median Kjerag peak is 206 but the median Yan peak is 2. The goals ask for Alliances evobot almost never builds around, so the gap is *which Alliance it commits to*, not how well it stacks the one it has.
+- **The goals are maxima ("has been done"), not rates** (#197's own note). A mode that commits to a chosen Alliance in a share of games, at some cost in wins, could reach a goal in a 2,000-match farm while the elov3 and win-rate goals are measured on the normal mode. Whether that counts is **Fish's call** (Dec 26's rule allows tuning "such as filtering for favourite commander"; this is a different thing: a bot that varies its aim). If it does not, a single policy must commit well without losing wins, which is the hard version.
+- **The cost of committing is real** (`08`): `plan-bond` and `plan-engines`, which pushed a chosen bond through the buy weight, lost wins (priority 5 from round 4: 22 wins against legacy's 27 of 40; `eng-pos-own`: 14, p 0.002) and moved Stacks by only a few per cent. So step 1 of the plan must be **timed commitment** (decide the Alliance from the first shop and the board, keep members on the bench until the tier is reachable: `08`'s own suggestion), judged on wins first and Stacks second.
+
 ## Recommendation, in order
 
 1. **Classical first: goal-conditioned comps and model-based economy as new tactics** (`11` §3.2 and 3.3; `plan-bond`, `plan-engines`, `plan-items` of `08`). Tuned by racing. No ML, no new infrastructure, and it serves most of the goals (all Playstyles, Yan 9, 999 Stacks, both Funds goals, Transmitter). Single tactics move the win rate within noise (`small-effects-add-up`), so this is many small tactics with the racing as the judge, not one big one.
