@@ -3,9 +3,12 @@
 // by `botbench --records`, GitHub #207). Prints the current best against each measurable goal line of #197.
 //
 // Not every goal is measured yet (see UNMEASURED below) -- those are printed with the reason, never silently
-// skipped. Funds is settled (the issue body's own definition: buy + non-free refresh + levelUp, same as evobot's
-// baseline column). Stacks (peak vs. final) and Transmitter-use's exact action signature are still unconfirmed
-// against orca's `fish-edition/untracked/rlbot-2026-11/` scripts (#197 comment, 2026-11-27).
+// skipped. Definitions per orca's #197 comments (2026-11-27, 2026-11-30, reading `fish-edition/untracked/
+// rlbot-2026-11/`'s scripts): Funds = buy + non-free refresh + levelUp; Stacks/member-count goals are the PEAK
+// over the game, not the final round (fixed here -- was reading only the last round's bonds snapshot); a
+// Transmitter use is the `equip` action of the item itself (the hand-off is the item's own server-side effect,
+// not a separate player action). Isomorph membership isolation, H15 set-matching, 4-clone no-loss and elov3 are
+// still unwired (see UNMEASURED).
 //
 //   node tools/rlbot-goals.mjs DIR_OR_FILE...   # one or more folders of .json.gz records, or files directly
 
@@ -41,7 +44,6 @@ export function collectFiles(args) {
 export function* factsOf(rec) {
   const ultimate = rec.difficulty === 'ABYSS';
   const { cheats, seeded, risk } = ruleLabels(rec.lobbyRules, rec.awarded);
-  const last = rec.rounds[rec.rounds.length - 1];
   const players = rec.seats.length;
   const victory = !!rec.result?.victory;
   const transmitterUses = rec.actions.filter((a) => a.a === 'equip' && TRANSMITTER_IDS.has(a.item)).length;
@@ -54,8 +56,16 @@ export function* factsOf(rec) {
   }
   for (const seat of rec.seats) {
     const sid = seat.seat;
-    const bonds = last?.seats?.[sid]?.bonds || [];
-    const bondOf = (id) => bonds.find((b) => b.id === id) || { tier: 0, layers: 0, count: 0 };
+    // Stacks/member-count goals are the peak over the whole game (orca, #197 2026-11-30), so take the max over
+    // every round's bonds snapshot, not just the last one.
+    const peakBonds = new Map();
+    for (const round of rec.rounds) {
+      for (const b of round?.seats?.[sid]?.bonds || []) {
+        const p = peakBonds.get(b.id) || { tier: 0, layers: 0, count: 0 };
+        peakBonds.set(b.id, { tier: Math.max(p.tier, b.tier), layers: Math.max(p.layers, b.layers), count: Math.max(p.count, b.count) });
+      }
+    }
+    const bondOf = (id) => peakBonds.get(id) || { tier: 0, layers: 0, count: 0 };
     let fundsRoundMax = 0;
     for (const [k, v] of fundsByRound) if (k.startsWith(`${sid}:`) && v > fundsRoundMax) fundsRoundMax = v;
     yield {
