@@ -16,7 +16,7 @@ Open work only. Read "Now" first; everything below it is detail, ordered by how 
 | Branch rules / session order               | BRANCHES.md / STANDARD_LOOP.md                                                              |
 | Fish's scenarios                           | MISC_USER_QUESTIONS.md                                                                      |
 
-## Now (2026-11-28)
+## Now (2026-12-01)
 
 Release 0.3.4-3 is on `main` (#191). **Release 0.3.4-4** (`mini/0.3.4-4`, milestone due **2026-12-14**) is being built; 0.3.4-5 is due 12-31 (nothing planned).
 **Feature freeze** (`untracked/eos-notes.md`): only syncs, bug fixes and minor PRs, plus the final SPA-CC balance update, the DYYBot line, and the Challenges exception (Fish, 2026-11-26).
@@ -33,7 +33,7 @@ No more sganggs syncs; Yuri → main only. Scope is the GitHub milestone, re-cut
 - **#224** Sync Yuri's `dev-0.2` (2026-11-27, `5f36430d3`) into the mini: 10 commits after the last sync (two new CN outfits, cross-region match keeps your settings, push-slide fix). Text files merged cleanly; the two one-line data JSONs merged by key with hash and stats recomputed. Full `npm test` here: the same 15 environment-bound files fail as on the mini. Merges cleanly with #223 either way round.
 
 **Waiting on Fish**
-0. **Mini is on `main` (0.3.4-4, #227, 2026-11-28).** The big offer to Yuri (issue #222) is ready: branch `yuri/fish-edition` on our repo (a merge of Yuri's `dev-0.2` `e78cca64b` and our `main`), description `pr-descriptions/yuri-fish-edition.md`. FISH opens it on Yuri's repo. Next after it: the conditions rewrite (PRs 1 to 4; PR 1's `catalog.js` is a local WIP commit `ecd27b02a` in `sp-cond1`), where Fish says (a new mini, or Yuri's repo once the hand-over is settled). Fish still closes #125 by hand; cut the `v0.3.4-4` tag.
+0. **Mini 0.3.4-4 is on `main` (#227, 2026-11-28); the current mini is `mini/0.3.4-5` (milestone Release 0.3.4-5, due 12-31).** In it: challenge conditions parts 1 and 2 (#230, #233), rlbot I1 (#232), I6 `tools/elov3.mjs` (#234); open: shark's I5 fix #235 and the Yuri sync #236 (Yuri's `b2e9ac8df`, 2026-11-29). **Yuri's repo:** Fish opened #24 (Improv View Fields) and #25 (everything on Fish's main, from `yuri/fish-edition`); both open, no comments; #25 still merges cleanly with Yuri's two newer commits. Next: challenge conditions part 3 (new server facts: stacks at any point, Isomorph counts, refresh streaks, bursts, gifts, ATK multiples, alternate module; the retire of the end-of-match Alliance lines), rlbot I8 (compute schedule on #197 by Dec 5), I7 and I10 once a bot exists, then the ML literature notes. Fish still closes #125 by hand and cuts the `v0.3.4-4` tag.
 
 1. **#220's decision** (Alliance stacks: peak or at the end), then the mini → main PR (changelog, `Closes` lines, known issues incl. "Corrosion on bosses" until `main` gets Yuri's fix).
 2. **The `v0.3.4-3` tag** (R2 below). `SP_RECORDS=on` is handled (a friend runs it). Replay divergence between versions is issue #218, with Fish's band-aid (save more state per round); shark may already have flagged it.
@@ -47,7 +47,7 @@ No more sganggs syncs; Yuri → main only. Scope is the GitHub milestone, re-cut
 - Refresh #121 from the records (§6 step 2); the Weedy W Water Cannon cooldown test (§10); apply labels to 0.3.4-3 items (§10).
 - Player-text fixes (§8), then re-reads; ahead of the mini → main PR.
 - Boss-board placement, step 3 (more rows) (§4).
-- rlbot infrastructure by **Dec 5** (§11: I1 bots fielding custom operators, I2 damage per operator, I5, I6, I7, I8, I10).
+- rlbot infrastructure by **Dec 5** (§11): done I1 (#232), I2 (#219), I5 (#225, #226, fix #235; shark), I6 (#234); left I7 (register `rlbot`: waits for a bot), I8 (compute schedule), I10 (determinism and time check: waits for a bot).
 - Farming at lowest priority: `untracked/rlbot-2026-11/farm.sh` (stop with `touch farm/stop`).
 
 **SHARK / Fish's PC (compute; work board #161, "Good to hand over" 2)**: the other bots' SPA-CC grinder numbers, three pairs: (legacy, evobot), (fish-tier6, ioleta), (adaptive, ioleta-adaptive). Details: §6 step 5c.
