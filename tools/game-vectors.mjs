@@ -82,7 +82,13 @@ function extract(outFile, specs, K = 9) {
     const [label, ...rest] = spec.split('=');
     const target = rest.join('=');
     for (const f of collectFiles([target])) {
-      try { for (const r of rowsOf(readRecord(f), label, K)) lines.push(JSON.stringify(r)); } catch (e) { bad++; console.error(`skip ${path.basename(f)}: ${e.message}`); }
+      try {
+        // a sampled run's knobs (botbench --sampler, tools/profile-sampler.mjs) sit beside the record: k_* columns
+        const sc = f.replace(/\.json\.gz$/, '.knobs.json');
+        const knobs = fs.existsSync(sc) ? JSON.parse(fs.readFileSync(sc, 'utf8')) : {};
+        const k = Object.fromEntries(Object.entries(knobs).filter(([, v]) => typeof v === 'number' || typeof v === 'string').map(([n, v]) => [`k_${n}`, v]));
+        for (const r of rowsOf(readRecord(f), label, K)) lines.push(JSON.stringify({ ...r, ...k }));
+      } catch (e) { bad++; console.error(`skip ${path.basename(f)}: ${e.message}`); }
     }
   }
   fs.writeFileSync(outFile, lines.join('\n') + '\n');
