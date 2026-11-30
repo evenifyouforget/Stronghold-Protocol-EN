@@ -76,6 +76,21 @@ Solo Ultimate games that got past round 5 (script `untracked/ml-2026-12/offered.
 
 `botbench --sampler` draws the knobs of each game from its seed and logs them. First set, `tempo-engines` (**shipped-bot candidates**), 200 solo games from seed 700001: 77 wins (39%). By knob: engines on 37% (101 games) against off 40% (99): no effect. **Tempo, `level-curve` shift 0 to 3: 34%, 43%, 42%, 37% wins on 58, 40, 48, 54 games, and the level-5 round is 9 in every group.** So (a) the knob did nothing, and the spread between groups of the **same** profile is a measure of the noise: about ±7 points at 50 games, so differences under 10 points on 100 games mean nothing; (b) the reason is the economy: funds are 0 to 5 when the buy loop starts and an upgrade costs 8 to 13 (it drops by 1 each round it is not bought), so levelling early means not buying, which is what humans do and `level-curve` (after the buy loop) cannot. `level-first` (levels before the buy loop, and with `save` skips legacy's buying below the line) did not move the level either: the fill pass, `plan-items` and `spend-down` spend the funds too. A real tempo tactic must hold funds across all of them: next step, then add `tempo` back to the sampler.
 
+Second set, `fishing-v1` (**fishing variant**), 400 solo games from seed 710001, the Alliance push drawn at random (none / Yan / Victoria / Kjerag / Sargon, priority 1, 3 or 5, from round 1 or 4; the tempo draw was inert, see above). 145 wins (36%).
+
+| push | games | wins | that Alliance's peak Stacks: median / 90th / max | games at 100+ |
+|---|---|---|---|---|
+| none | 100 | 35% | | |
+| Kjerag | 82 | 37% | **149 / 256 / 346** | 53 |
+| Sargon | 76 | 42% | 2 / 201 / 345 | 14 |
+| Victoria | 65 | 37% | 4 / 45 / 416 | 3 |
+| Yan | 77 | 31% | 1 / 25 / 179 | 2 |
+
+- **The push costs no wins that these sample sizes can see** (31 to 42% against 35% for no push; ±7 points is noise at this size), and Kjerag, Sargon and Victoria reach 345 to 416. Goals: Kjerag 800, Sargon 500, Victoria 500. Kjerag is the Alliance the push reliably builds (a median game already at 149); Sargon and Victoria are a tail, as Yan was.
+- Priority (1, 3, 5) and start round (1, 4) show no clear effect on wins (34 to 40%) or mean peak (51 to 62).
+- Buying the Yan engines lowers wins when added to a push (33% against 41%, about 150 games each, roughly 1.9 standard errors): mildly bad, to confirm.
+- So the highscore-fishing side has a recipe for the three-hundreds (Kjerag and the tails of Sargon and Victoria) with no visible win cost; the 500 to 999 goals need the engines of their Alliances found and used, as for Yan's Dusk.
+
 ## Recommendation, in order
 
 1. **Classical first: goal-conditioned comps and model-based economy as new tactics** (`11` §3.2 and 3.3; `plan-bond`, `plan-engines`, `plan-items` of `08`). Tuned by racing. No ML, no new infrastructure, and it serves most of the goals (all Playstyles, Yan 9, 999 Stacks, both Funds goals, Transmitter). Single tactics move the win rate within noise (`small-effects-add-up`), so this is many small tactics with the racing as the judge, not one big one.
