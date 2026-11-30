@@ -17,6 +17,7 @@ out of the former `fish-edition/ai-players.md` (2026-11-07), keeping its order. 
 | [09-placement.md](09-placement.md) | How legacy lays out the board; Fish's placement ideas against what legacy does and what the records measure |
 | [10-evolution-methods.md](10-evolution-methods.md) | The literature on tuning under noise (irace, SMAC, NTBEA, CMA-ES); iterated racing in `evolve.mjs --race`; why the fitness stays win-aligned |
 | [11-ml-from-scratch.md](11-ml-from-scratch.md) | SPA from first principles (state, actions, objective); ML techniques from the literature; battles are replayable from records at 36 ms each; the battle surrogate, discrete-choice imitation and a value function, ranked for our budget |
+| [13-rlbot-techniques.md](13-rlbot-techniques.md) | rlbot (#197): which techniques, in what order, what they cost; the literature (Go-Explore, HER, IQL, ES, auto-battler agents), the plan and gates to Dec 26 |
 
 **Research order (Fish, 2026-11-05):**
 1. Get everything out of the measurements first: predictive models and carry rank.
