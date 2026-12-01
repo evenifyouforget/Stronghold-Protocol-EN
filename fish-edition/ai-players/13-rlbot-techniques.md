@@ -109,6 +109,17 @@ Second set, `fishing-v1` (**fishing variant**), 400 solo games from seed 710001,
 5. **If members are bought more but the peak does not move,** the bottleneck is not buying: look at copies of the `onGain` members (selling and rebuying) and at the funds spent, before another run. **If wins drop,** the board is paying for the members: read the round-by-round LP loss. **If the peak is high only in the games that saw many members,** the lever is refreshing for members (a different tactic), and I will fit peak against shop views.
 6. The goal of 800 is reached in none of the 300 games unless a game has 10 or more members; the number to watch is the 90th percentile and the 300+ count.
 
+*Result of K1 (300 games, seeds 720001 to 720300; checked against the predictions above).*
+
+| | games | wins | Kjerag peak p50 / p90 / max | 300+ | member buys per game (by r5) |
+|---|---|---|---|---|---|
+| `members=none` (control) | 149 | 40% | 145 / 253 / 403 | 6 | 11.3 (1.3) |
+| `members=buy` | 151 | 47% | 162 / 256 / 388 | 4 | 12.4 (1.3) |
+
+1. **False.** Buying every member offered did not raise the purchases (1.3 by round 5 in both): the plan push already buys the members it can afford. 2. **Not met:** peak median 162 against 145 (needed 200), p90 256 against 253; within noise. 3. **Met:** wins 47% against 40% (noise ±8). 4. **Not as predicted:** reserve 6 (49%) was not worse than 0 (43%); priority and start round no effect (as predicted). 5. **The third branch:** the peak follows the shop. Per game, the peak correlates **0.72** with the number of shop views that show a Kjerag member and 0.79 with the members bought (0.43 with the share of views bought). Split in thirds by views: fewest (14 views, buy rate 48%): peak median **28, 18% wins**; middle (22 views, 60%): 176, 49%; most (29 views, 54%): **193, 64%**. The buy rate is about half in every third. (Views also grow with the length of the game, which correlates 0.49 with the peak; the third-split is not corrected for it.)
+- **So the lever is seeing members, not buying them.** What decides the Alliance's Stacks is whether the shop shows Kjerag operators in the first rounds, and what the bot can do about that is refresh (it already refreshes 43 times a game) and level (the shop's tier mix changes with the level: Kjerag members are tiers 1 to 6). Next hypothesis (K2): refresh to find members, and the tier mix per level. A recorded game gives the odds per level for free: count member views per shop level.
+- The goals stay out of reach with this recipe: max 403 and 10 of 300 games at 300+, against 800.
+
 ## Recommendation, in order
 
 1. **Classical first: goal-conditioned comps and model-based economy as new tactics** (`11` §3.2 and 3.3; `plan-bond`, `plan-engines`, `plan-items` of `08`). Tuned by racing. No ML, no new infrastructure, and it serves most of the goals (all Playstyles, Yan 9, 999 Stacks, both Funds goals, Transmitter). Single tactics move the win rate within noise (`small-effects-add-up`), so this is many small tactics with the racing as the judge, not one big one.
