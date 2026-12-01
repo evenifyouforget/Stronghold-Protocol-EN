@@ -26,6 +26,8 @@ No more sganggs syncs; Yuri → main only. Scope is the GitHub milestone, re-cut
 
 **Challenge conditions rewritten by Fish (2026-11-27, `untracked/challenge-conditions-draft.md` "Rewritten list"):** build plan in four PRs on #220 (generator and texts; server facts; Muelsyse teaching quests; lobby / in-match / end-details screens and the pop-up: Fish's chosen pop-up look is in `untracked/challenge-popup-settings.md`). Excluded lines are removed from the catalog.
 
+**Priority (Fish, 2026-12-02): #242 (advanced item descriptions toggle) comes before rlbot (#197).** It is first on Yuri's Project (In progress) and in this list; rlbot work (K3, I7, I10) waits behind it.
+
 **Open PRs (into `mini/0.3.4-4`)**
 
 - **#223** Matchmaking: vanilla or modded lobbies; Grand Alliances open private (issue #222). Quick CI failed on 2 tests that assumed a public Grand Alliance at creation (fixed and pushed 2026-11-28; re-run pending). Needs Fish's review: it is the answer to Yuri's matchmaking concern. Notes: friends joining a Grand Alliance by code now need its password until it is public; no modded-into-vanilla merging; the challenge generator doesn't know the preference.
