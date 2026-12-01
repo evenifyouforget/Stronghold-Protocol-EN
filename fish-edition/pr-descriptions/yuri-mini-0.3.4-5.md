@@ -1,6 +1,6 @@
 # Fish Edition mini/0.3.4-5 into dev-0.2: the challenge rewrite, rlbot tools, and your 2026-12-01 dev-0.2 merged in
 
-For Yuri's repo: base `dev-0.2`, branch `yuri/mini-0.3.4-5` on evenifyouforget/Stronghold-Protocol-EN. Fish opens it. This is our first mini in the branch structure of issue #222 (`dev-0.2` <- `mini/0.3.4-X` <- features): everything that landed on our `mini/0.3.4-5` since 0.3.4-4 (2026-11-27), brought over as it is.
+Base `dev-0.2`, branch `mini/0.3.4-5` in this repo (Fish 0.3.4-5 = your 0.3.4-13). This is our first mini in the branch structure of issue #222 (`dev-0.2` <- `mini/0.3.4-X` <- features): everything that landed on our `mini/0.3.4-5` since 0.3.4-4 (2026-11-27), brought over as it is.
 
 ## How it relates to #25
 
