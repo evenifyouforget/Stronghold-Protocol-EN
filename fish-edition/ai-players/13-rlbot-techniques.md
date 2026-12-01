@@ -91,6 +91,22 @@ Second set, `fishing-v1` (**fishing variant**), 400 solo games from seed 710001,
 - Buying the Yan engines lowers wins when added to a push (33% against 41%, about 150 games each, roughly 1.9 standard errors): mildly bad, to confirm.
 - So the highscore-fishing side has a recipe for the three-hundreds (Kjerag and the tails of Sargon and Victoria) with no visible win cost; the 500 to 999 goals need the engines of their Alliances found and used, as for Yan's Dusk.
 
+### Run K1, written before it ran (2026-12-01): does buying every Kjerag member lift the Stacks? (**fishing variant**)
+
+*Why this run.* In the 82 Kjerag games of `fishing-v1`, the top quartile (peak 197+, **76% wins**) saw twice as many shop views with a Kjerag member as the bottom quartile (27 against 13 per game), bought four times as many members (14.3 against 3.4), and reached 3 members at a median of round 6; 14 of the 21 bottom games never got 3 members (win rate 24%). Stacks come mostly from `onGain` members (灵知, 雪猎, 角峰, 锏): each purchase adds layers. The push (`plan-bond`) raises the priority but the bot still passes on members it is offered.
+
+*Run.* `botbench --sampler kjerag-v1`, solo Ultimate, 300 games, seeds 720001 to 720300. Knobs drawn per game: `members` (none = control, buy = `take-members`, every offered Kjerag operator from `fromRound`), `reserve` (0, 3, 6 funds kept), `priority` (1, 3, 5), `fromRound` (1, 3). Records saved with `--layers`, knobs beside them; report: `untracked/ml-2026-12/bondreport.mjs` (written and tested on the 400 earlier games before the run).
+
+*Metrics, per knob value:* wins; Kjerag peak (median, 90th, max, games at 300+); members at rounds 6 and 9; first round with 3 members (and games that never get there); shop views with a member; member buys (by round 5); refreshes and total spend.
+
+*Predictions (to be checked, not fitted afterwards):*
+1. `members=buy` raises member buys by round 5 from about 1.3 to at least 2.5 and the median first-3 round stays at 6 or earlier in 80% of games (control: about 65%).
+2. Kjerag peak median rises from about 149 to 200 or more; 90th from 256 to 320 or more.
+3. Wins do not drop by more than 8 points against the control (noise at 150 games a side is ±8).
+4. `reserve` 6 is worse than 0 (buying is the point). `priority` and `fromRound` show no effect, as before.
+5. **If members are bought more but the peak does not move,** the bottleneck is not buying: look at copies of the `onGain` members (selling and rebuying) and at the funds spent, before another run. **If wins drop,** the board is paying for the members: read the round-by-round LP loss. **If the peak is high only in the games that saw many members,** the lever is refreshing for members (a different tactic), and I will fit peak against shop views.
+6. The goal of 800 is reached in none of the 300 games unless a game has 10 or more members; the number to watch is the 90th percentile and the 300+ count.
+
 ## Recommendation, in order
 
 1. **Classical first: goal-conditioned comps and model-based economy as new tactics** (`11` §3.2 and 3.3; `plan-bond`, `plan-engines`, `plan-items` of `08`). Tuned by racing. No ML, no new infrastructure, and it serves most of the goals (all Playstyles, Yan 9, 999 Stacks, both Funds goals, Transmitter). Single tactics move the win rate within noise (`small-effects-add-up`), so this is many small tactics with the racing as the judge, not one big one.
