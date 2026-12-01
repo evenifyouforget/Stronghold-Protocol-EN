@@ -52,6 +52,8 @@ The existing `plan-bond` (priority 5 from round 1) pointed at one Alliance, 100 
 - So the goal-conditioned push, which lost wins and moved Stacks only by a few per cent on average in `08`, does produce the tail we need, in about 1 game in 100, at a cost of a few wins. That is the shape of a fishing variant; whether the *shipped* bot can do it without the cost is the open question (step 1's timed commitment).
 - Next: more seeds for Yan (does 300 repeat?), the other Alliance goals (Victoria and Sargon 500, Kazimierz, Aegir, Precision...), priority and start round as the two knobs; a farm of 1,000 per Alliance is 5.6 CPU h.
 
+> **Correction (2026-12-01, found while preparing the tempo run): the human tables below are confounded by lobby rules.** Of the human solo Ultimate games in `logs/records-*` (179 solo seats), 148 were played with rules (extra funds, tier start, booster packs, double LP, extra deploy, Risk tags...), 31 on plain rules, and only **2 plain solo games got past round 5**. Humans spending 10 to 14 funds in round 1 against evobot's 4 is `extraFunds`/`tierStart`, not skill. So "humans reach level 5 by round 6 and win 71%", the human-versus-bot vectors and the human buy lists are **not evidence about tempo or about what to copy**; they compare modded games with plain ones. What stands: the bot-only findings (Dusk offered 61% and bought 4% in evobot's plain games, the Yan and Kjerag push results, the funds arithmetic: 0 to 5 funds at the buy loop against an upgrade price of 8 to 13). Any human comparison must filter to the same rules (`game-vectors --where` needs a rules column; added to the to-do) and will have a handful of games.
+
 ## Game vectors (2026-12-01, `tools/game-vectors.mjs`, PR #244)
 
 Fish's idea: a game as a vector of numbers (48 features from rounds 1 to 9: level, value, Stacks, buys, sells, equips, member count per Alliance...), then compare vectors. First look, **solo Ultimate seats that got past round 5**, three groups: human (99 seats, from `logs/records-*.tar.xz`, 2026-10-27 to 11-18; win rate 60%, a self-selected set), evobot (600, shark's seeds, 38%), chase-yan (400, **fishing variant**, 33%).
@@ -59,7 +61,7 @@ Fish's idea: a game as a vector of numbers (48 features from rounds 1 to 9: leve
 - **Chase-yan is not the human direction either** (cosine with human -0.46, with evobot -0.71): it differs on the second axis, one Alliance's Stacks and member count (+1.3 SD), and spends more.
 - **Win from rounds 1 to 9** is weakly predictable: test AUC 0.60 (evobot), 0.72 (chase-yan), 0.62 (human, only 22 test seats). The winning direction is more Stacks by round 9 and more Cards.
 - Caveats: human seats are few and self-selected (strong players; games with fewer than 5 rounds, 61 of 179 solo seats, are dropped as quits); human rooms may have used lobby rules, which this table ignores; the evobot seeds are the held-out ones, so only chase and human fit the direction; every number is a first look, not a result.
-- So the hypothesis to test next is **tempo**: a tactic that levels earlier (evobot's `level-curve` is the knob), measured against evobot on the same seeds.
+- (Confounded, see the correction above.) The hypothesis that was drawn from this, **tempo**: a tactic that levels earlier (evobot's `level-curve` is the knob), measured against evobot on the same seeds.
 
 ### Repeat on 400 fresh seeds (**fishing variant**): the 302 did not repeat
 
