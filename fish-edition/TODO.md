@@ -44,6 +44,9 @@ No more sganggs syncs; Yuri → main only. Scope is the GitHub milestone, re-cut
 
 **ORCA can do next (no decision needed)**
 
+- **Match records on Yuri's server (Fish, 2026-12-02; GitHub #222): `SP_RECORDS=off` until the disk cap exists, then on.** Two issues, both not started, no milestone yet:
+  - **#248 disk usage hard cap** on the records folder (server owner setting, default about 100 MB; oldest records deleted when new ones or a lowered limit exceed it; only while the server runs, no background cleanup; `du` of the logs folder never above the limit, bar a tiny epsilon). Touches `server/records` writing (`SP_RECORDS`) and a setting in `.github/README.md`; needs `Server cost:` numbers in its fragment.
+  - **#249 admin dashboard in the UI** to download records without ssh: hidden from normal users, real auth for several admins (Fish and Yuri both), download options (all time / this week with sizes), a safe "delete the copies I just downloaded" button, every privileged request checks auth. Security first; needs a design (Fish: "exact design will probably need tweaking"). Depends on #248 for what is stored, not the other way round.
 - **#242 (Fish, 2026-12-01): a Settings toggle for advanced item descriptions** (off by default = the original texts; on = precise texts for advanced players, e.g. whether an item that grants operators is limited by the current Barge level; motivated by cloning Muelsyse, so Simple Communicator and the other operator-granting items first). Milestone Release 0.3.4-6. Display only and a player-text change: a blind read before it is ready (`PLAYER_TEXT.md`), and a candidate for a `yuri/*` PR afterwards. Needs: which items grant operators and how the Barge level limits each (read from the item effects in `data/items.json` and `shared/plugins/rules.js`), a Settings pref, the text source.
 
 - Refresh #121 from the records (§6 step 2); the Weedy W Water Cannon cooldown test (§10); apply labels to 0.3.4-3 items (§10).
