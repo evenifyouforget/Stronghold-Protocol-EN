@@ -26,7 +26,7 @@ No more sganggs syncs; Yuri → main only. Scope is the GitHub milestone, re-cut
 
 **Challenge conditions rewritten by Fish (2026-11-27, `untracked/challenge-conditions-draft.md` "Rewritten list"):** build plan in four PRs on #220 (generator and texts; server facts; Muelsyse teaching quests; lobby / in-match / end-details screens and the pop-up: Fish's chosen pop-up look is in `untracked/challenge-popup-settings.md`). Excluded lines are removed from the catalog.
 
-**Priority (Fish, 2026-12-02): #242 (advanced item descriptions toggle) comes before rlbot (#197).** It is first on Yuri's Project (In progress) and in this list; rlbot work (K3, I7, I10) waits behind it. Built 2026-12-02: Yuri PR 38 (needs Fish's read in the game and the blind read of the three English lines).
+**#242 (advanced item descriptions toggle) is merged into Yuri's `mini/0.3.4-5` (https://github.com/YuriRestia/Stronghold-Protocol-EN-translation/pull/38, 2026-12-02), so rlbot (#197) is next again (Fish, 2026-12-03).** Still open: Fish's read in the game (final check of the wording) and a native read of ja/ko/zh-TW (written by Claude). The texts for the read are in `untracked/242-texts.md`.
 
 **Open PRs (into `mini/0.3.4-4`)**
 
@@ -47,9 +47,9 @@ No more sganggs syncs; Yuri → main only. Scope is the GitHub milestone, re-cut
 **ORCA can do next (no decision needed)**
 
 - **Match records on Yuri's server (Fish, 2026-12-02; GitHub #222): `SP_RECORDS=off` until the disk cap exists, then on.** Two issues, both not started, no milestone yet:
-  - **#248 disk usage hard cap** on the records folder (server owner setting, default about 100 MB; oldest records deleted when new ones or a lowered limit exceed it; only while the server runs, no background cleanup; `du` of the logs folder never above the limit, bar a tiny epsilon). Touches `server/records` writing (`SP_RECORDS`) and a setting in `.github/README.md`; needs `Server cost:` numbers in its fragment.
-  - **#249 admin dashboard in the UI** to download records without ssh: hidden from normal users, real auth for several admins (Fish and Yuri both), download options (all time / this week with sizes), a safe "delete the copies I just downloaded" button, every privileged request checks auth. Security first; needs a design (Fish: "exact design will probably need tweaking"). Depends on #248 for what is stored, not the other way round.
-- **#242 (Fish, 2026-12-01): a Settings toggle for advanced item descriptions** (off by default = the original texts; on = precise texts for advanced players, e.g. whether an item that grants operators is limited by the current Barge level; motivated by cloning Muelsyse, so Simple Communicator and the other operator-granting items first). Milestone Release 0.3.4-6. Display only and a player-text change: a blind read before it is ready (`PLAYER_TEXT.md`), and a candidate for a `yuri/*` PR afterwards. Needs: which items grant operators and how the Barge level limits each (read from the item effects in `data/items.json` and `shared/plugins/rules.js`), a Settings pref, the text source.
+  - **#248 disk usage hard cap** on the records folder (server owner setting, default about 100 MB; oldest records deleted when new ones or a lowered limit exceed it; only while the server runs, no background cleanup; `du` of the logs folder never above the limit, bar a tiny epsilon). Touches `server/records` writing (`SP_RECORDS`) and a setting in `.github/README.md`; needs `Server cost:` numbers in its fragment. **Merged: https://github.com/YuriRestia/Stronghold-Protocol-EN-translation/pull/37.**
+  - **#249 admin dashboard in the UI** to download records without ssh: hidden from normal users, real auth for several admins (Fish and Yuri both), download options (all time / this week with sizes), a safe "delete the copies I just downloaded" button, every privileged request checks auth. Security first; needs a design (Fish: "exact design will probably need tweaking"). Depends on #248 for what is stored, not the other way round. **Draft: https://github.com/YuriRestia/Stronghold-Protocol-EN-translation/pull/39 (base moved to `mini/0.3.4-5`, mergeable); milestone Release 0.3.4-5.**
+- **#242 (Fish, 2026-12-01): a Settings toggle for advanced item descriptions: done, https://github.com/YuriRestia/Stronghold-Protocol-EN-translation/pull/38 (merged into Yuri's `mini/0.3.4-5`).** Milestone Release 0.3.4-6 on the issue; the fix is on the -5 mini, so move the milestone when the release is cut. Open until it ships.
 
 - Refresh #121 from the records (§6 step 2); the Weedy W Water Cannon cooldown test (§10); apply labels to 0.3.4-3 items (§10).
 - Player-text fixes (§8), then re-reads; ahead of the mini → main PR.
@@ -60,6 +60,8 @@ No more sganggs syncs; Yuri → main only. Scope is the GitHub milestone, re-cut
 **SHARK / Fish's PC (compute; work board #161, "Good to hand over" 2)**: the other bots' SPA-CC grinder numbers, three pairs: (legacy, evobot), (fish-tier6, ioleta), (adaptive, ioleta-adaptive). Details: §6 step 5c.
 
 **Dates:** Dec 1 evobot frozen; Dec 5 rlbot infrastructure on `main`; about Dec 7 mid-cycle re-scope; Dec 14 Release 0.3.4-4; Dec 19 last new technique; Dec 26 end of training; Dec 31 rlbot release (0.3.4-5).
+
+**Bug reports waiting (2026-12-03):** #247 (Fear stays on defeated enemies): fix open, https://github.com/YuriRestia/Stronghold-Protocol-EN-translation/pull/41, not reproduced in a fight. #246 (rule texts in Chinese): not reproducible on `main` or the mini (the screenshot's wording is an older build); asked which server.
 
 ## Release 0.3.4-4: open items
 
