@@ -26,7 +26,7 @@ No more sganggs syncs; Yuri → main only. Scope is the GitHub milestone, re-cut
 
 **Challenge conditions rewritten by Fish (2026-11-27, `untracked/challenge-conditions-draft.md` "Rewritten list"):** build plan in four PRs on #220 (generator and texts; server facts; Muelsyse teaching quests; lobby / in-match / end-details screens and the pop-up: Fish's chosen pop-up look is in `untracked/challenge-popup-settings.md`). Excluded lines are removed from the catalog.
 
-**Priority (Fish, 2026-12-02): #242 (advanced item descriptions toggle) comes before rlbot (#197).** It is first on Yuri's Project (In progress) and in this list; rlbot work (K3, I7, I10) waits behind it.
+**Priority (Fish, 2026-12-02): #242 (advanced item descriptions toggle) comes before rlbot (#197).** It is first on Yuri's Project (In progress) and in this list; rlbot work (K3, I7, I10) waits behind it. Built 2026-12-02: Yuri PR 38 (needs Fish's read in the game and the blind read of the three English lines).
 
 **Open PRs (into `mini/0.3.4-4`)**
 
