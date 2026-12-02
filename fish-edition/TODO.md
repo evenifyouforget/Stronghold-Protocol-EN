@@ -61,6 +61,8 @@ No more sganggs syncs; Yuri → main only. Scope is the GitHub milestone, re-cut
 
 **Dates:** Dec 1 evobot frozen; Dec 5 rlbot infrastructure on `main`; about Dec 7 mid-cycle re-scope; Dec 14 Release 0.3.4-4; Dec 19 last new technique; Dec 26 end of training; Dec 31 rlbot release (0.3.4-5).
 
+**rlbot (2026-12-03):** H1 and K3 are done and written up (Yuri PR 42, doc 13): no hold-funds tactic is needed (the budget floor), and the allocation space around evobot is flat. Next: which operators to buy (K1/K2 line), I7 (register `rlbot`), I10 (determinism and timing), the elov3 reference run (#239, shark), the Dec 12 gate.
+
 **Bug reports waiting (2026-12-03):** #247 (Fear stays on defeated enemies): fix open, https://github.com/YuriRestia/Stronghold-Protocol-EN-translation/pull/41, not reproduced in a fight. #246 (rule texts in Chinese): not reproducible on `main` or the mini (the screenshot's wording is an older build); asked which server.
 
 ## Release 0.3.4-4: open items
