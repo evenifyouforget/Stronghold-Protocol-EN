@@ -186,7 +186,7 @@ infrastructure below has to be on `main` (or on the branch the experiments run f
 - [ ] I10. A test that the rlbot profile plays the same moves for the same seed (the way the others are tested), and a time check against the budget. **Budget (Fish, 2026-11-25): about 3x the current one**, kept floating so there is
       some pressure to stay fast. "Current" = evobot's measured prep time, `botbench --jobs 1`, solo Ultimate, 6 matches on 2026-11-25: **prep CPU 5.35 s a match, p50 308 ms, p95 1.76 s a prep** (wall: p50 223 ms,
       p95 1.37 s). So the rlbot budget is about **16 s of prep CPU a match, p50 about 0.9 s, p95 about 5.3 s**. Re-measure evobot on 40 matches at the Dec 1 freeze and write the numbers into
-      `ai-players/README.md`; the check is a `botbench --jobs 1` run that reports above them (a script, not CI). Yuri may still move the number for the browser.
+      `ai-players/README.md`; the check is a `botbench --jobs 1` run that reports above them (a script, not CI). Yuri may still move the number for the browser. Dec 3 (Fish): the budget stays; no re-derivation. Test and script are Yuri PR 45.
 - [ ] I9. Only if the decision-point model is chosen (Dec 19): the model's weights as a data file and a small deterministic evaluator (integer or fixed-point maths, or `detmath`; no `Math.exp` drift between
       node and browsers), tested by running it in node and in the browser suite (`tools/browser-suite.mjs`).
 - [ ] I8. The compute plan: highscores are maxima over many games (farming runs of 1,000 to 5,000 matches), and elov3 is 16 sets x 200 seeds (about 18 CPU h solo, 30 to 50 co-op, §6 step 5): ORCA's 10 cores
